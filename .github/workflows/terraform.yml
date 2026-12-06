@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  TF_VERSION: 1.17.2
+  TF_VERSION: 1.17.3
   TF_IN_AUTOMATION: 'true'
   TF_INPUT: 'false'
 
