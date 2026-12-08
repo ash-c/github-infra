@@ -13,4 +13,20 @@ netlify_sites = {
     # set in netlify.toml, not here.
     env_vars = {}
   }
+  # Hosts the mahere repository's main branch (dev environment).
+  "mahere-dev" = {
+    # Non-secret env vars only (terraform.tfstate is public).
+    env_vars = {
+      MAHERE_ENV     = { value = "development" }
+      PUBLIC_APP_URL = { value = "https://mahere-dev.netlify.app" }
+    }
+  }
+  # Hosts the mahere repository's release/prod branch (production).
+  "mahere-prod" = {
+    # Non-secret env vars only (terraform.tfstate is public).
+    env_vars = {
+      MAHERE_ENV     = { value = "production" }
+      PUBLIC_APP_URL = { value = "https://mahere-prod.netlify.app" }
+    }
+  }
 }
