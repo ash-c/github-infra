@@ -30,6 +30,14 @@ repos = {
     visibility  = "public"
   }
 
+  "mahere" = {
+    description = "Mahere: a task tracker for solo devs, with an API, MCP server, and webhooks."
+    topics      = ["task-tracker", "kanban", "netlify", "react", "typescript"]
+    branch_protection = {
+      required_checks = ["check"]
+    }
+  }
+
   "latlng" = {
     default_branch = "master"
     archived       = true
