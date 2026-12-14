@@ -17,16 +17,22 @@ netlify_sites = {
   "mahere-dev" = {
     # Non-secret env vars only (terraform.tfstate is public).
     env_vars = {
-      MAHERE_ENV     = { value = "development" }
-      PUBLIC_APP_URL = { value = "https://mahere-dev.netlify.app" }
+      MAHERE_ENV           = { value = "development" }
+      PUBLIC_APP_URL       = { value = "https://mahere-dev.netlify.app" }
+      VITE_POSTHOG_KEY     = { value = "<dev project token>", context = "all" }
+      VITE_POSTHOG_ENABLED = { value = "true", context = "production" }
+      POSTHOG_PROJECT_ID   = { value = "<dev project id>", context = "production" }
     }
   }
   # Hosts the mahere repository's release/prod branch (production).
   "mahere-prod" = {
     # Non-secret env vars only (terraform.tfstate is public).
     env_vars = {
-      MAHERE_ENV     = { value = "production" }
-      PUBLIC_APP_URL = { value = "https://mahere-prod.netlify.app" }
+      MAHERE_ENV           = { value = "production" }
+      PUBLIC_APP_URL       = { value = "https://mahere-prod.netlify.app" }
+      VITE_POSTHOG_KEY     = { value = "<prod project token>", context = "all" }
+      VITE_POSTHOG_ENABLED = { value = "true", context = "production" }
+      POSTHOG_PROJECT_ID   = { value = "<prod project id>", context = "production" }
     }
   }
 }
